@@ -29,6 +29,11 @@
       box-sizing: border-box;
     }
 
+    /* Smooth transitions for theme changes */
+    body, .btn, .glass-card, .theme-option, .tab-btn, .particle {
+      transition: background-color 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease, color 0.5s ease;
+    }
+
     body {
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       background: linear-gradient(135deg, var(--bg-dark-1) 0%, var(--bg-dark-2) 50%, var(--bg-dark-3) 100%);
@@ -685,7 +690,7 @@
 
     .theme-selector {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
       gap: 12px;
       margin-top: 12px;
     }
@@ -698,6 +703,8 @@
       cursor: pointer;
       text-align: center;
       transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
     }
 
     .theme-option:hover {
@@ -709,6 +716,32 @@
       background: rgba(230, 44, 44, 0.2);
       border-color: var(--primary-color);
       box-shadow: 0 0 20px rgba(230, 44, 44, 0.4);
+    }
+
+    .theme-preview {
+      display: flex;
+      gap: 4px;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+
+    .theme-color-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .theme-name {
+      font-weight: 600;
+      font-size: 0.9em;
+      margin-bottom: 4px;
+    }
+
+    .theme-description {
+      font-size: 0.7em;
+      color: var(--text-gray);
+      line-height: 1.2;
     }
 
     /* Advanced Loading Overlay */
@@ -1147,11 +1180,51 @@
         <div class="settings-group">
           <label>Theme Preset</label>
           <div class="theme-selector">
-            <div class="theme-option active" data-theme="default">Default</div>
-            <div class="theme-option" data-theme="blue">Ocean</div>
-            <div class="theme-option" data-theme="purple">Cosmic</div>
-            <div class="theme-option" data-theme="green">Forest</div>
-            <div class="theme-option" data-theme="orange">Sunset</div>
+            <div class="theme-option" data-theme="default" title="Classic red theme with bold, energetic colors">
+              <div class="theme-preview">
+                <div class="theme-color-dot" style="background: #E62C2C;"></div>
+                <div class="theme-color-dot" style="background: #D12828;"></div>
+                <div class="theme-color-dot" style="background: #FF4444;"></div>
+              </div>
+              <div class="theme-name">Default</div>
+              <div class="theme-description">Bold & Energetic</div>
+            </div>
+            <div class="theme-option" data-theme="blue" title="Cool ocean blues for a calming experience">
+              <div class="theme-preview">
+                <div class="theme-color-dot" style="background: #2196F3;"></div>
+                <div class="theme-color-dot" style="background: #1976D2;"></div>
+                <div class="theme-color-dot" style="background: #42A5F5;"></div>
+              </div>
+              <div class="theme-name">Ocean</div>
+              <div class="theme-description">Cool & Calming</div>
+            </div>
+            <div class="theme-option" data-theme="purple" title="Cosmic purple theme with mysterious vibes">
+              <div class="theme-preview">
+                <div class="theme-color-dot" style="background: #9C27B0;"></div>
+                <div class="theme-color-dot" style="background: #7B1FA2;"></div>
+                <div class="theme-color-dot" style="background: #BA68C8;"></div>
+              </div>
+              <div class="theme-name">Cosmic</div>
+              <div class="theme-description">Mysterious & Deep</div>
+            </div>
+            <div class="theme-option" data-theme="green" title="Fresh forest greens for natural feel">
+              <div class="theme-preview">
+                <div class="theme-color-dot" style="background: #4CAF50;"></div>
+                <div class="theme-color-dot" style="background: #388E3C;"></div>
+                <div class="theme-color-dot" style="background: #66BB6A;"></div>
+              </div>
+              <div class="theme-name">Forest</div>
+              <div class="theme-description">Fresh & Natural</div>
+            </div>
+            <div class="theme-option" data-theme="orange" title="Warm sunset oranges for vibrant atmosphere">
+              <div class="theme-preview">
+                <div class="theme-color-dot" style="background: #FF9800;"></div>
+                <div class="theme-color-dot" style="background: #F57C00;"></div>
+                <div class="theme-color-dot" style="background: #FFB74D;"></div>
+              </div>
+              <div class="theme-name">Sunset</div>
+              <div class="theme-description">Warm & Vibrant</div>
+            </div>
           </div>
         </div>
 
