@@ -514,40 +514,46 @@ function saveSettings() {
 function loadSettings() {
   try {
     const saved = localStorage.getItem('veemSettings');
-    if (!saved) return;
     
-    const settings = JSON.parse(saved);
-    
-    // Apply theme
-    if (settings.theme) {
-      applyTheme(settings.theme);
-      document.querySelectorAll('.theme-option').forEach(o => o.classList.remove('active'));
-      const themeOption = document.querySelector(`.theme-option[data-theme="${settings.theme}"]`);
-      if (themeOption) themeOption.classList.add('active');
+    // Determine which theme to use
+    let themeToApply = 'default';
+    if (saved) {
+      const settings = JSON.parse(saved);
+      if (settings.theme) {
+        themeToApply = settings.theme;
+      }
+      
+      // Apply blur intensity
+      if (settings.blurIntensity) {
+        const blurValue = settings.blurIntensity + 'px';
+        document.documentElement.style.setProperty('--blur-intensity', blurValue);
+        document.getElementById('blurSlider').value = settings.blurIntensity;
+        document.getElementById('blurValue').textContent = blurValue;
+      }
+      
+      // Apply animation speed
+      if (settings.animationSpeed) {
+        const speedValue = settings.animationSpeed + 's';
+        document.documentElement.style.setProperty('--animation-speed', speedValue);
+        document.getElementById('speedSlider').value = settings.animationSpeed;
+        document.getElementById('speedValue').textContent = speedValue;
+      }
+      
+      // Apply particle count
+      if (settings.particleCount) {
+        document.documentElement.style.setProperty('--particle-count', settings.particleCount);
+        document.getElementById('particleSlider').value = settings.particleCount;
+        document.getElementById('particleValue').textContent = settings.particleCount;
+        createParticles();
+      }
     }
     
-    // Apply blur intensity
-    if (settings.blurIntensity) {
-      const blurValue = settings.blurIntensity + 'px';
-      document.documentElement.style.setProperty('--blur-intensity', blurValue);
-      document.getElementById('blurSlider').value = settings.blurIntensity;
-      document.getElementById('blurValue').textContent = blurValue;
-    }
+    // Apply theme and mark as active
+    applyTheme(themeToApply);
+    document.querySelectorAll('.theme-option').forEach(o => o.classList.remove('active'));
+    const themeOption = document.querySelector(`.theme-option[data-theme="${themeToApply}"]`);
+    if (themeOption) themeOption.classList.add('active');
     
-    // Apply animation speed
-    if (settings.animationSpeed) {
-      const speedValue = settings.animationSpeed + 's';
-      document.documentElement.style.setProperty('--animation-speed', speedValue);
-      document.getElementById('speedSlider').value = settings.animationSpeed;
-      document.getElementById('speedValue').textContent = speedValue;
-    }
-    
-    // Apply particle count
-    if (settings.particleCount) {
-      document.documentElement.style.setProperty('--particle-count', settings.particleCount);
-      document.getElementById('particleSlider').value = settings.particleCount;
-      document.getElementById('particleValue').textContent = settings.particleCount;
-    }
   } catch (error) {
     console.error('Error loading settings:', error);
   }
