@@ -524,7 +524,7 @@ function loadSettings() {
       }
       
       // Apply blur intensity
-      if (settings.blurIntensity) {
+      if (settings.blurIntensity !== undefined && settings.blurIntensity !== null) {
         const blurValue = settings.blurIntensity + 'px';
         document.documentElement.style.setProperty('--blur-intensity', blurValue);
         document.getElementById('blurSlider').value = settings.blurIntensity;
@@ -532,7 +532,7 @@ function loadSettings() {
       }
       
       // Apply animation speed
-      if (settings.animationSpeed) {
+      if (settings.animationSpeed !== undefined && settings.animationSpeed !== null) {
         const speedValue = settings.animationSpeed + 's';
         document.documentElement.style.setProperty('--animation-speed', speedValue);
         document.getElementById('speedSlider').value = settings.animationSpeed;
@@ -540,7 +540,7 @@ function loadSettings() {
       }
       
       // Apply particle count
-      if (settings.particleCount) {
+      if (settings.particleCount !== undefined && settings.particleCount !== null) {
         document.documentElement.style.setProperty('--particle-count', settings.particleCount);
         document.getElementById('particleSlider').value = settings.particleCount;
         document.getElementById('particleValue').textContent = settings.particleCount;
