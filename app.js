@@ -495,8 +495,9 @@ function applyTheme(theme) {
 
 // Save settings to localStorage
 function saveSettings() {
+  const activeTheme = document.querySelector('.theme-option.active');
   const settings = {
-    theme: document.querySelector('.theme-option.active')?.dataset.theme || 'default',
+    theme: activeTheme ? activeTheme.dataset.theme : 'default',
     blurIntensity: document.getElementById('blurSlider').value,
     animationSpeed: document.getElementById('speedSlider').value,
     particleCount: document.getElementById('particleSlider').value
