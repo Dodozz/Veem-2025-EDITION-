@@ -417,6 +417,9 @@ function handleClear() {
 
 // Settings
 function initSettings() {
+  // Load saved settings from localStorage
+  loadSettings();
+  
   // Blur slider
   const blurSlider = document.getElementById('blurSlider');
   const blurValue = document.getElementById('blurValue');
@@ -425,6 +428,7 @@ function initSettings() {
     const value = e.target.value + 'px';
     document.documentElement.style.setProperty('--blur-intensity', value);
     blurValue.textContent = value;
+    saveSettings();
   });
   
   // Speed slider
@@ -435,6 +439,7 @@ function initSettings() {
     const value = e.target.value + 's';
     document.documentElement.style.setProperty('--animation-speed', value);
     speedValue.textContent = value;
+    saveSettings();
   });
   
   // Particle slider
@@ -446,6 +451,7 @@ function initSettings() {
     document.documentElement.style.setProperty('--particle-count', value);
     particleValue.textContent = value;
     createParticles();
+    saveSettings();
   });
   
   // Theme selector
@@ -460,6 +466,7 @@ function initSettings() {
       
       const theme = option.dataset.theme;
       applyTheme(theme);
+      saveSettings();
     });
   });
   
@@ -486,6 +493,65 @@ function applyTheme(theme) {
   document.documentElement.style.setProperty('--accent-color', colors.accent);
 }
 
+// Save settings to localStorage
+function saveSettings() {
+  const settings = {
+    theme: document.querySelector('.theme-option.active')?.dataset.theme || 'default',
+    blurIntensity: document.getElementById('blurSlider').value,
+    animationSpeed: document.getElementById('speedSlider').value,
+    particleCount: document.getElementById('particleSlider').value
+  };
+  
+  try {
+    localStorage.setItem('veemSettings', JSON.stringify(settings));
+  } catch (error) {
+    console.error('Error saving settings:', error);
+  }
+}
+
+// Load settings from localStorage
+function loadSettings() {
+  try {
+    const saved = localStorage.getItem('veemSettings');
+    if (!saved) return;
+    
+    const settings = JSON.parse(saved);
+    
+    // Apply theme
+    if (settings.theme) {
+      applyTheme(settings.theme);
+      document.querySelectorAll('.theme-option').forEach(o => o.classList.remove('active'));
+      const themeOption = document.querySelector(`.theme-option[data-theme="${settings.theme}"]`);
+      if (themeOption) themeOption.classList.add('active');
+    }
+    
+    // Apply blur intensity
+    if (settings.blurIntensity) {
+      const blurValue = settings.blurIntensity + 'px';
+      document.documentElement.style.setProperty('--blur-intensity', blurValue);
+      document.getElementById('blurSlider').value = settings.blurIntensity;
+      document.getElementById('blurValue').textContent = blurValue;
+    }
+    
+    // Apply animation speed
+    if (settings.animationSpeed) {
+      const speedValue = settings.animationSpeed + 's';
+      document.documentElement.style.setProperty('--animation-speed', speedValue);
+      document.getElementById('speedSlider').value = settings.animationSpeed;
+      document.getElementById('speedValue').textContent = speedValue;
+    }
+    
+    // Apply particle count
+    if (settings.particleCount) {
+      document.documentElement.style.setProperty('--particle-count', settings.particleCount);
+      document.getElementById('particleSlider').value = settings.particleCount;
+      document.getElementById('particleValue').textContent = settings.particleCount;
+    }
+  } catch (error) {
+    console.error('Error loading settings:', error);
+  }
+}
+
 function resetSettings() {
   document.documentElement.style.setProperty('--blur-intensity', '12px');
   document.documentElement.style.setProperty('--animation-speed', '0.6s');
@@ -503,6 +569,13 @@ function resetSettings() {
   document.querySelector('.theme-option[data-theme="default"]').classList.add('active');
   
   createParticles();
+  
+  // Clear saved settings
+  try {
+    localStorage.removeItem('veemSettings');
+  } catch (error) {
+    console.error('Error clearing settings:', error);
+  }
 }
 
 // Initialize Application
